@@ -196,10 +196,6 @@ while True:
             color = (0, 255, 0)  # Green color for the bounding box
             frameL = cv2.rectangle(frameL, (x1, y1), (x2, y2), color, 2)
             
-            # Draw label and confidence
-            label = f"{names[cls]}: {conf:.2f}"
-            frameL = cv2.putText(frameL, label, (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
-
             # Calculate the center of the bounding box
             cx = int((x1 + x2) / 2)
             cy = int((y1 + y2) / 2)
@@ -212,6 +208,10 @@ while True:
                 depth = (focal_length * baseline * scaling_factor) / disparity_at_center
             else:
                 depth = 1.0  # default distance if disparity is zero
+
+            # Draw label, confidence and distance
+            label = f"{names[cls]}: {conf:.2f} | {depth:.1f} m"
+            frameL = cv2.putText(frameL, label, (x1, y1 - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
 
             # Convert depth to steps
             steps = int(depth * meters_to_steps_conversion)
